@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RegWatch — ComplianceOS</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="shell">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="brand">
+        <div class="logo">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 1L13 4v6L7 13 1 10V4L7 1Z" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="7" cy="7" r="2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <span class="brand-title">ComplianceOS</span>
+      </div>
+
+      <div class="sidebar-section-title">Main</div>
+      <a class="sidebar-nav-item" href="#">
+        <span class="sidebar-nav-icon-text">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.5" y="1.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.1"/>
+            <rect x="7" y="1.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.1"/>
+            <rect x="1.5" y="7" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.1"/>
+            <rect x="7" y="7" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+          Dashboard
+        </span>
+      </a>
+      <a class="sidebar-nav-item" href="#">
+        <span class="sidebar-nav-icon-text">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.5 1.5L11.5 4v5L6.5 11.5L1.5 9V4L6.5 1.5Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+          </svg>
+          Compliance Tasks
+        </span>
+        <span class="sidebar-badge badge-accent">3</span>
+      </a>
+      <a class="sidebar-nav-item" href="#">
+        <span class="sidebar-nav-icon-text">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.5 2L11 5v3L6.5 11 2 8V5L6.5 2Z" stroke="currentColor" stroke-width="1.1"/>
+            <circle cx="6.5" cy="6.5" r="1.5" fill="currentColor"/>
+          </svg>
+          Risk Register
+        </span>
+        <span class="sidebar-badge badge-fail">4</span>
+      </a>
+
+      <div class="sidebar-section-title">Regulatory</div>
+      <a class="sidebar-nav-item active" href="#" id="sidebar-regwatch-btn" onclick="swView('live', document.getElementById('tab-btn-live'))">
+        <span class="sidebar-nav-icon-text">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M6.5 3.5v3l2 1.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+          RegWatch
+        </span>
+        <span class="sidebar-badge badge-fail" id="sidebar-regwatch-badge">2 new</span>
+      </a>
+      <a class="sidebar-nav-item" href="#">
+        <span class="sidebar-nav-icon-text">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.5" y="1.5" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M4 6.5h5M6.5 4v5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+          Framework Hub
+        </span>
+      </a>
+
+      <div class="sidebar-section-title">Governance</div>
+      <a class="sidebar-nav-item" href="#">
+        <span class="sidebar-nav-icon-text">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.5" y="1.5" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M3 4.5h7M3 7.5h7" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+          Control Registry
+        </span>
+      </a>
+      <a class="sidebar-nav-item" href="#">
+        <span class="sidebar-nav-icon-text">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M6.5 1v1.5M6.5 10.5v1.5M1 6.5h1.5M10.5 6.5h1.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+          Risk Config
+        </span>
+      </a>
+
+      <div class="user-profile-row">
+        <div class="user-avatar">AO</div>
+        <div class="user-info">
+          <span class="user-name">Amaka Okafor</span>
+          <span class="user-role">Compliance Manager</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-titles">
+          <h1 class="topbar-title">RegWatch — Regulatory Intelligence</h1>
+          <div class="topbar-subtitle">RegComply Integration · License-based Obligation Mapping · RegTech365 Ecosystem</div>
+        </div>
+        <div class="topbar-actions">
+          <div class="topbar-status">
+            <span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background-color: var(--pass); display: block;"></span>
+            RegComply Connected · Sync: 2 min ago
+          </div>
+          <div class="topbar-license-badge" id="topbar-license-badge-txt">CBN MFB — Tier 1</div>
+          <button class="btn btn-danger" style="font-size: 11px; padding: 4px 12px;" onclick="swView('staging', document.getElementById('tab-btn-staging'))">
+            <span id="topbar-action-alert">2 new circulars — 5 tasks staged →</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="tab-navigation">
+        <button class="tab-btn active" id="tab-btn-live" onclick="swView('live', this)">
+          Live Feed <span class="tab-btn-badge badge-fail" id="tab-badge-live">2</span>
+        </button>
+        <button class="tab-btn" id="tab-btn-staging" onclick="swView('staging', this)">
+          Staging Area <span class="tab-btn-badge badge-accent" id="tab-badge-staging">5</span>
+        </button>
+        <button class="tab-btn" id="tab-btn-licence" onclick="swView('licence', this)">
+          Licence Profile
+        </button>
+        <button class="tab-btn" id="tab-btn-corpus" onclick="swView('corpus', this)">
+          Circular Corpus
+        </button>
+        <button class="tab-btn" id="tab-btn-onboarding" onclick="swView('onboarding', this)">
+          Onboarding Setup
+        </button>
+      </div>
+
+      <!-- VIEW: LIVE FEED -->
+      <div class="view-panel active fadein" id="view-live">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-title">Total Circulars Ingested</div>
+            <div class="stat-value">847</div>
+            <div class="stat-footer">All-time historical corpus</div>
+          </div>
+          <div class="stat-card" style="background-color: var(--fail-dim); border-color: var(--fail-border);">
+            <div class="stat-title" style="color: var(--fail-text);">New This Week</div>
+            <div class="stat-value" style="color: var(--fail-text);" id="live-stat-new">2</div>
+            <div class="stat-footer" style="color: var(--fail-text);">Awaiting your review</div>
+          </div>
+          <div class="stat-card" style="background-color: var(--accent-dim); border-color: var(--accent-border);">
+            <div class="stat-title" style="color: var(--accent);">Obligations Staged</div>
+            <div class="stat-value" style="color: var(--accent);" id="live-stat-staged">5</div>
+            <div class="stat-footer" style="color: var(--accent);">Pending approval to go live</div>
+          </div>
+          <div class="stat-card" style="background-color: var(--pass-dim); border-color: var(--pass-border);">
+            <div class="stat-title" style="color: var(--pass-text);">Already Covered</div>
+            <div class="stat-value" style="color: var(--pass-text);">11</div>
+            <div class="stat-footer" style="color: var(--pass-text);">From recent circulars</div>
+          </div>
+        </div>
+
+        <!-- LIVE CIRCULAR ITEM 1 -->
+        <div class="accordion-item critical-pulse open-item" id="circ-item-cdd">
+          <div class="accordion-trigger" onclick="toggleAccordion('circ-item-cdd')">
+            <div class="accordion-icon-box" style="background-color: var(--fail-dim);">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 2L14 5.5v5L8 14 2 10.5v-5L8 2Z" stroke="var(--fail)" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M8 6v3M8 10.5v.5" stroke="var(--fail)" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="accordion-details">
+              <div class="accordion-details-tags">
+                <span class="status-badge badge-fail">New Circular</span>
+                <span class="status-badge badge-fail">Affects your licence</span>
+                <span class="status-badge badge-fail">CBN</span>
+                <span class="status-badge badge-neutral">FPR/DIR/GEN/CIR/03/028</span>
+                <span class="status-badge badge-pass">Source Verified ✓</span>
+              </div>
+              <h3 class="accordion-title">CBN Guidelines on Customer Due Diligence for Microfinance Banks — 2026 Update</h3>
+              <div class="accordion-meta">Issued May 5, 2026 · Affects: CBN MFB Tier 1 &amp; Tier 2 · AI assessed: 3 new obligations, 2 already covered · RegWatch primary → verified against CBN.gov.ng ✓</div>
+            </div>
+            <div class="accordion-indicator">
+              <span class="accordion-indicator-status" style="color: var(--fail-text);">Act within 30 days</span>
+              <span class="accordion-indicator-deadline">Deadline: Jun 4, 2026</span>
+              <span class="accordion-indicator-arrow">↓</span>
+            </div>
+          </div>
+          <div class="accordion-content open">
+            <div class="box-notif box-ai">
+              <strong>AI assessment for CBN MFB Tier 1:</strong> This circular updates CDD requirements. Of 5 obligations, 2 are already covered by your existing tasks (T012 — KYC onboarding, T031 — Annual CDD review). 3 are net-new and have been staged for your approval. AI confidence: 91%. Source: RegWatch (primary) verified against CBN.gov.ng (secondary). No discrepancy found between sources.
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 12px;">
+              <div>
+                <div class="sidebar-section-title" style="color: var(--ink-80); padding: 0 0 6px; font-weight: 600;">Already Covered — No Action Needed (2)</div>
+                <div style="border: 1px solid var(--pass-border); background-color: var(--pass-dim); border-radius: var(--rad-sm); padding: 12px;">
+                  <div style="padding: 6px 0; border-bottom: 1px solid rgba(16, 185, 129, 0.15); font-size: 11px; color: var(--pass-text);">T012 — KYC onboarding verification covers § 4.1 (identity verification)</div>
+                  <div style="padding: 6px 0; font-size: 11px; color: var(--pass-text);">T031 — Annual CDD review covers § 4.3 (periodic review of existing customers)</div>
+                </div>
+              </div>
+              <div>
+                <div class="sidebar-section-title" style="color: var(--ink-80); padding: 0 0 6px; font-weight: 600;">Net-New Obligations Staged (3)</div>
+                <div style="border: 1px solid var(--fail-border); background-color: var(--fail-dim); border-radius: var(--rad-sm); padding: 12px;">
+                  <div style="padding: 6px 0; border-bottom: 1px solid rgba(239, 68, 68, 0.15); font-size: 11px; color: var(--fail-text);">§ 4.5 — Enhanced due diligence for PEPs</div>
+                  <div style="padding: 6px 0; border-bottom: 1px solid rgba(239, 68, 68, 0.15); font-size: 11px; color: var(--fail-text);">§ 4.7 — Beneficial ownership register update</div>
+                  <div style="padding: 6px 0; font-size: 11px; color: var(--fail-text);">§ 5.2 — Staff AML/CFT training min 4 hrs/yr</div>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-accent" onclick="swView('staging', document.getElementById('tab-btn-staging'))">Review 3 Staged Tasks →</button>
+              <button class="btn btn-ghost" onclick="viewCorpusItem('FPR/DIR/GEN/CIR/03/028')">View Full Circular in Corpus ↗</button>
+              <button class="btn btn-danger" style="margin-left: auto;" onclick="dismissCircular('circ-item-cdd')">Dismiss</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE CIRCULAR ITEM 2 -->
+        <div class="accordion-item" id="circ-item-ndpc">
+          <div class="accordion-trigger" onclick="toggleAccordion('circ-item-ndpc')">
+            <div class="accordion-icon-box" style="background-color: var(--accent-dim);">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="2" width="10" height="12" rx="1.5" stroke="var(--accent)" stroke-width="1.1"/>
+                <path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3" stroke="var(--accent)" stroke-width="1" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="accordion-details">
+              <div class="accordion-details-tags">
+                <span class="status-badge badge-fail">New Circular</span>
+                <span class="status-badge badge-accent">Review Required</span>
+                <span class="status-badge badge-signal">NDPC</span>
+                <span class="status-badge badge-neutral">NDPC/ADM/017/VOL.1/006</span>
+                <span class="status-badge badge-pass">Source Verified ✓</span>
+              </div>
+              <h3 class="accordion-title">NDPC Guidelines on Data Processing by Financial Institutions — 2026</h3>
+              <div class="accordion-meta">Issued May 3, 2026 · All licensed FIs · AI assessed: 2 new obligations, 9 already covered · RegWatch → verified against ndpc.gov.ng ✓</div>
+            </div>
+            <div class="accordion-indicator">
+              <span class="accordion-indicator-status" style="color: var(--accent);">Act within 90 days</span>
+              <span class="accordion-indicator-deadline">Deadline: Aug 1, 2026</span>
+              <span class="accordion-indicator-arrow">↓</span>
+            </div>
+          </div>
+          <div class="accordion-content">
+            <div class="box-notif box-good">
+              9 of 11 obligations already covered by your NDPR tasks. Only 2 net-new obligations staged for review. Good coverage from your existing NDPR implementation.
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-accent" onclick="swView('staging', document.getElementById('tab-btn-staging'))">Review 2 Staged Tasks →</button>
+              <button class="btn btn-ghost" onclick="viewCorpusItem('NDPC/ADM/017/VOL.1/006')">View Full Circular in Corpus ↗</button>
+              <button class="btn btn-danger" style="margin-left: auto;" onclick="dismissCircular('circ-item-ndpc')">Dismiss</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section-title" style="color: var(--ink-60); padding: 14px 0 8px;">Previously Processed</div>
+        
+        <!-- PROCESSED CIRCULAR -->
+        <div class="accordion-item" style="cursor: default;">
+          <div class="accordion-trigger" style="cursor: default;">
+            <div class="accordion-icon-box" style="background-color: var(--pass-dim);">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="7" cy="7" r="6" fill="var(--pass-dim)" stroke="var(--pass)" stroke-width="1"/>
+                <path d="M4 7l2 2 4-4" stroke="var(--pass-text)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="accordion-details">
+              <div class="accordion-details-tags">
+                <span class="status-badge badge-pass">Processed ✓</span>
+                <span class="status-badge badge-neutral">CBN/DOS/RRD/CIR/2026/001</span>
+              </div>
+              <h3 class="accordion-title" style="font-size: 13px;">CBN Revised Capital Adequacy Framework for MFBs — Jan 2026</h3>
+              <div class="accordion-meta">Processed Apr 10, 2026 · 4 tasks published · 3 already covered · Approved by Amaka O.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: STAGING AREA -->
+      <div class="view-panel fadein" id="view-staging">
+        <div class="box-notif box-ai">
+          <strong>Nothing goes live without your approval.</strong> These are net-new obligations the AI extracted from recent circulars. Review each one — the obligation text, the proposed task, overlap analysis, and source verification — before approving. You control every mapping decision.
+        </div>
+
+        <!-- STAGED ITEM 1 -->
+        <div class="accordion-item open-item" id="stage-item-pep">
+          <div class="accordion-trigger" onclick="toggleAccordion('stage-item-pep')">
+            <div class="accordion-icon-box" style="background-color: var(--fail-dim);">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="1" width="9" height="12" rx="1.5" stroke="var(--fail)" stroke-width="1"/>
+                <path d="M4 5h5M4 7.5h5M4 10h3" stroke="var(--fail)" stroke-width="1" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="accordion-details">
+              <div class="accordion-details-tags">
+                <span class="status-badge badge-fail" id="stage-pep-status">New Task</span>
+                <span class="status-badge badge-neutral">CBN CDD § 4.5</span>
+                <span class="status-badge badge-fail">Critical · 30-Day Deadline</span>
+                <span class="status-badge badge-pass">No Overlap</span>
+              </div>
+              <h3 class="accordion-title">Implement enhanced due diligence process for politically exposed persons (PEPs)</h3>
+              <div class="accordion-meta">Compliance + HR · Per-engagement + Annual review · AI scanned 47 tasks — no equivalent found</div>
+            </div>
+            <div class="accordion-indicator">
+              <span class="accordion-indicator-arrow">↓</span>
+            </div>
+          </div>
+          <div class="accordion-content open">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 12px;">
+              <div>
+                <div class="sidebar-section-title" style="color: var(--ink-80); padding: 0 0 6px; font-weight: 600;">Regulatory Source</div>
+                <div class="card" style="margin-bottom: 0;">
+                  <div class="card-body" style="padding: 12px;">
+                    <div class="card-row"><span class="row-key">Circular</span><span class="row-val">CBN CDD Guidelines 2026</span></div>
+                    <div class="card-row"><span class="row-key">Section</span><span class="row-val">§ 4.5 — Enhanced due diligence</span></div>
+                    <div class="card-row"><span class="row-key">Applies to</span><span class="row-val">CBN MFB Tier 1 — your licence ✓</span></div>
+                    <div class="card-row"><span class="row-key">Deadline</span><span class="row-val" style="color: var(--fail-text);">Jun 4, 2026 · 30 days remaining</span></div>
+                    <div class="card-row"><span class="row-key">Source verified</span><span class="row-val">RegWatch + CBN.gov.ng ✓</span></div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="sidebar-section-title" style="color: var(--ink-80); padding: 0 0 6px; font-weight: 600;">AI-Proposed Task</div>
+                <div class="card" style="margin-bottom: 0;">
+                  <div class="card-body" style="padding: 12px;">
+                    <div class="card-row"><span class="row-key">Department</span><span class="row-val">Compliance + HR dept</span></div>
+                    <div class="card-row"><span class="row-key">Reg Frequency</span><span class="row-val" style="color: var(--fail-text);">Per engagement (each PEP) + Annual</span></div>
+                    <div class="card-row"><span class="row-key">Task Type</span><span class="row-val">Process + Document</span></div>
+                    <div class="card-row"><span class="row-key">Sub-tasks</span><span class="row-val">3 proposed · Define PEP criteria · Implement screening workflow · Document outcomes</span></div>
+                    <div class="card-row"><span class="row-key">Linked Control</span><span class="row-val" style="color: var(--primary);">PEP screening control (new · to registry)</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="box-notif box-good">
+              AI scanned all 47 existing tasks — no equivalent found. This is a net-new obligation from the 2026 CBN CDD update. No existing task covers PEP-specific enhanced due diligence.
+            </div>
+            <div style="display: flex; gap: 8px;" id="pep-actions">
+              <button class="btn btn-primary" onclick="approveStagedItem('pep', 'stage-pep-status', 'Approved ✓', 'pep-actions')">Approve — Publish to Registry ✓</button>
+              <button class="btn btn-accent">Edit Task Before Approving ↗</button>
+              <button class="btn btn-ghost">Reassign Department ↗</button>
+              <button class="btn btn-danger" onclick="rejectStagedItem('stage-item-pep')">Reject</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STAGED ITEM 2 -->
+        <div class="accordion-item" id="stage-item-bo">
+          <div class="accordion-trigger" onclick="toggleAccordion('stage-item-bo')">
+            <div class="accordion-icon-box" style="background-color: var(--warn-dim);">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 1.5L13 5v4L7 12.5 1 9V5L7 1.5Z" stroke="var(--warn)" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M4.5 7h5M7 4.5v5" stroke="var(--warn)" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="accordion-details">
+              <div class="accordion-details-tags">
+                <span class="status-badge badge-warn" id="stage-bo-status">Overlap Flagged</span>
+                <span class="status-badge badge-neutral">CBN CDD § 4.7</span>
+                <span class="status-badge badge-fail">High</span>
+                <span class="status-badge badge-warn">78% Confidence Overlap · Your Decision</span>
+              </div>
+              <h3 class="accordion-title">Update beneficial ownership register within 60 days</h3>
+              <div class="accordion-meta">Compliance · AI flagged potential overlap with T018 (CAMA 2020) — you decide the mapping</div>
+            </div>
+            <div class="accordion-indicator">
+              <span class="accordion-indicator-arrow">↓</span>
+            </div>
+          </div>
+          <div class="accordion-content">
+            <div class="box-notif box-warn">
+              <strong>AI flagged a potential overlap (78% confidence) — your decision required.</strong> Existing task T018 covers beneficial ownership under CAMA 2020, not CBN CDD. The regulatory basis, evidence requirements, and deadlines differ. AI cannot decide this mapping — it is yours to make.
+            </div>
+            <div class="diff-container">
+              <div class="diff-column">
+                <div class="diff-header" style="background-color: var(--primary-dim); color: var(--primary);">Incoming — CBN CDD § 4.7</div>
+                <div class="diff-row">Update BO register — changes since last filing</div>
+                <div class="diff-row">60-day deadline from May 5, 2026</div>
+                <div class="diff-row">CBN regulatory basis · MFB licence holders</div>
+              </div>
+              <div class="diff-column">
+                <div class="diff-header" style="background-color: var(--signal-dim); color: var(--signal-text);">Existing T018 — CAMA 2020</div>
+                <div class="diff-row">Maintain and file BO register with CAC annually</div>
+                <div class="diff-row">Annual — next due Dec 31, 2026</div>
+                <div class="diff-row">Corporate law · CAC filing obligation</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;" id="bo-actions">
+              <button class="btn btn-primary" onclick="approveStagedItem('bo', 'stage-bo-status', 'Merged ✓', 'bo-actions')">Merge — Add CBN CDD Tag to T018 ✓</button>
+              <button class="btn btn-accent" onclick="approveStagedItem('bo', 'stage-bo-status', 'Separate Task Created', 'bo-actions')">Create Separate CBN Task</button>
+              <button class="btn btn-danger" onclick="rejectStagedItem('stage-item-bo')">Reject — Already Covered</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STAGED ITEM 3 -->
+        <div class="accordion-item" id="stage-item-aml">
+          <div class="accordion-trigger" onclick="toggleAccordion('stage-item-aml')">
+            <div class="accordion-icon-box" style="background-color: var(--fail-dim);">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="1" width="9" height="12" rx="1.5" stroke="var(--fail)" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="accordion-details">
+              <div class="accordion-details-tags">
+                <span class="status-badge badge-fail" id="stage-aml-status">New Task</span>
+                <span class="status-badge badge-neutral">CBN CDD § 5.2</span>
+                <span class="status-badge badge-accent">Medium</span>
+                <span class="status-badge badge-accent">Physical / People</span>
+              </div>
+              <h3 class="accordion-title">Deliver minimum 4-hour AML/CFT awareness training to all staff — annually</h3>
+              <div class="accordion-meta">HR Dept · Annual · Physical/People task — attestation + artefact + approver confirmation</div>
+            </div>
+            <div class="accordion-indicator">
+              <span class="accordion-indicator-arrow">↓</span>
+            </div>
+          </div>
+          <div class="accordion-content">
+            <div class="box-notif box-info">
+              This task is classified as a <strong>Physical/People task</strong> — training delivery cannot be automated. Completion requires: (1) written attestation by HR lead, (2) attendance register as artefact, and (3) compliance manager confirmation. The compliance engine checks what it can on the artefact.
+            </div>
+            <div style="display: flex; gap: 8px;" id="aml-actions">
+              <button class="btn btn-primary" onclick="approveStagedItem('aml', 'stage-aml-status', 'Approved ✓', 'aml-actions')">Approve Task ✓</button>
+              <button class="btn btn-danger" onclick="rejectStagedItem('stage-item-aml')">Reject</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding: 12px 0 0; font-size: 11px; color: var(--ink-40);" id="staging-footer">
+          Showing 3 of 5 staged items · 2 from NDPC Guidelines also pending
+        </div>
+      </div>
+
+      <!-- VIEW: LICENCE PROFILE -->
+      <div class="view-panel fadein" id="view-licence">
+        <div class="box-notif box-ai">
+          Your licence profile was captured during onboarding on the RegTech365 ecosystem. The AI uses this to filter which circulars apply to you, determine which obligations are mandatory vs advisory for your tier, and monitor your operational thresholds.
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; align-items: start;">
+          <!-- ACTIVE LICENCE -->
+          <div class="card" style="margin-bottom: 0;">
+            <div class="card-header">
+              <span class="card-header-title">Active Licence</span>
+              <button class="btn btn-accent" style="font-size: 11px; padding: 4px 10px;" onclick="swView('onboarding', document.getElementById('tab-btn-onboarding'))">Update Licence</button>
+            </div>
+            <div class="card-body">
+              <div class="card-row"><span class="row-key">Regulator</span><span class="row-val">Central Bank of Nigeria (CBN)</span></div>
+              <div class="card-row"><span class="row-key">Licence Type</span><span class="row-val" style="color: var(--primary); font-weight: 600;" id="licence-profile-active-name">Microfinance Bank — Tier 1 (Unit)</span></div>
+              <div class="card-row"><span class="row-key">Licence Number</span><span class="row-val">MFB/CBN/00347/2019</span></div>
+              <div class="card-row"><span class="row-key">Issued</span><span class="row-val">March 2019 · Renewal due March 2027</span></div>
+              <div class="card-row"><span class="row-key">Applicable Circulars</span><span class="row-val" id="licence-profile-circ-count">312 of 847 in corpus</span></div>
+              <div class="card-row"><span class="row-key">Auto-loaded Frameworks</span><span class="row-val" id="licence-profile-frameworks-list">CBN MFB Guidelines · BOFIA 2020 · AML/CFT · NDPR · CBN CDD Guidelines</span></div>
+            </div>
+          </div>
+
+          <!-- THRESHOLD MONITORING -->
+          <div class="card" style="margin-bottom: 0;">
+            <div class="card-header">
+              <span class="card-header-title">Licence Threshold Monitoring</span>
+              <span class="status-badge badge-pass" id="threshold-status-badge">Within Limits</span>
+            </div>
+            <div class="card-body">
+              <!-- MIN CAPITAL -->
+              <div style="margin-bottom: 12px;">
+                <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+                  <span style="color: var(--ink-60);">Min Capital (₦)</span>
+                  <span style="font-weight: 500; color: var(--pass-text);" id="capital-text">₦340M / ₦200M min ✓</span>
+                </div>
+                <div class="threshold-bar">
+                  <div class="threshold-fill" style="width: 58%; background-color: var(--pass);" id="capital-bar"></div>
+                </div>
+              </div>
+
+              <!-- MAX SINGLE LOAN -->
+              <div style="margin-bottom: 12px;">
+                <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+                  <span style="color: var(--ink-60);">Max Single Loan Exposure (₦)</span>
+                  <span style="font-weight: 500; color: var(--warn-text);" id="loan-text">₦420K / ₦500K limit ⚠ 84%</span>
+                </div>
+                <div class="threshold-bar">
+                  <div class="threshold-fill" style="width: 84%; background-color: var(--warn);" id="loan-bar"></div>
+                </div>
+              </div>
+
+              <!-- TRANSACTION VOLUME -->
+              <div style="margin-bottom: 12px;">
+                <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+                  <span style="color: var(--ink-60);">Monthly Transaction Volume</span>
+                  <span style="font-weight: 500; color: var(--pass-text);" id="volume-text">34,200 / 50,000 limit ✓</span>
+                </div>
+                <div class="threshold-bar">
+                  <div class="threshold-fill" style="width: 68%; background-color: var(--pass);" id="volume-bar"></div>
+                </div>
+              </div>
+
+              <!-- SIMULATION SLIDER -->
+              <div class="threshold-slider-container">
+                <div class="threshold-slider-header">
+                  <span>Simulate Paystack/NIBSS Signal (Single Loan):</span>
+                  <span id="slider-val" style="font-weight: 600; color: var(--primary);">₦420,000</span>
+                </div>
+                <input type="range" min="100000" max="650000" step="10000" value="420000" class="threshold-slider" id="loan-slider" oninput="updateLoanExposure(this.value)">
+              </div>
+
+              <!-- TRIGGERED DYNAMIC WARNING BOX -->
+              <div class="box-notif box-warn" style="margin-top: 12px; margin-bottom: 0;" id="threshold-alert-box">
+                Single loan exposure is at 84% of your Tier 1 limit. If breached, the system will auto-flag a risk and surface the 34 additional tasks required for Tier 2 compliance.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPGRADE CARD -->
+        <div class="card" id="upgrade-analysis-card">
+          <div class="card-header">
+            <span class="card-header-title">What Upgrading to Tier 2 Would Mean — AI Analysis from Circular Corpus</span>
+            <span class="status-badge badge-ai">AI Analysis</span>
+          </div>
+          <div class="card-body">
+            <div class="box-notif box-ai" style="margin-bottom: 12px;">
+              Based on every CBN circular applicable to Tier 2 MFBs in the corpus, the AI has computed the delta between your current Tier 1 obligations and what a Tier 2 upgrade would require.
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+              <div style="background-color: var(--surface-layer2); border-radius: var(--rad-md); padding: 14px; text-align: center; border: 1px solid var(--ink-20);">
+                <div style="font-size: 22px; font-weight: 700; color: var(--fail-text);" id="upgrade-delta-capital">₦1.8B</div>
+                <div style="font-size: 11px; color: var(--ink-60); margin-top: 4px;">Additional capital required</div>
+              </div>
+              <div style="background-color: var(--surface-layer2); border-radius: var(--rad-md); padding: 14px; text-align: center; border: 1px solid var(--ink-20);">
+                <div style="font-size: 22px; font-weight: 700; color: var(--primary);" id="upgrade-delta-frameworks">4</div>
+                <div style="font-size: 11px; color: var(--ink-60); margin-top: 4px;">New frameworks triggered (BOFIA, Basel, IFRS 9, FRCN)</div>
+              </div>
+              <div style="background-color: var(--surface-layer2); border-radius: var(--rad-md); padding: 14px; text-align: center; border: 1px solid var(--ink-20);">
+                <div style="font-size: 22px; font-weight: 700; color: var(--accent);" id="upgrade-delta-tasks">34</div>
+                <div style="font-size: 11px; color: var(--ink-60); margin-top: 4px;">Net-new tasks the upgrade would add</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: CIRCULAR CORPUS -->
+      <div class="view-panel fadein" id="view-corpus">
+        <div class="box-notif box-info">
+          The RegTech365 circular corpus contains every CBN, SEC, NDPC, PENCOM, and FRCN circular ever published — ingested, verified against regulator websites, and indexed by the AI against licence categories. This is what makes licence-based obligation auto-loading possible from day one. RegComply pushes new circulars as they are published.
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 16px;">
+          <div class="stat-card" style="text-align: center; padding: 10px;">
+            <div class="stat-value" style="color: var(--primary);">847</div>
+            <div class="stat-title" style="margin-bottom: 0; margin-top: 2px;">Total Circulars Ingested</div>
+          </div>
+          <div class="stat-card" style="text-align: center; padding: 10px;">
+            <div class="stat-value" id="corpus-stat-relevant">312</div>
+            <div class="stat-title" style="margin-bottom: 0; margin-top: 2px;">Relevant to Your Licence</div>
+          </div>
+          <div class="stat-card" style="text-align: center; padding: 10px;">
+            <div class="stat-value" style="color: var(--pass-text);" id="corpus-stat-covered">284</div>
+            <div class="stat-title" style="margin-bottom: 0; margin-top: 2px;">Mapped to Your Tasks</div>
+          </div>
+          <div class="stat-card" style="text-align: center; padding: 10px;">
+            <div class="stat-value" style="color: var(--warn-text);" id="corpus-stat-pending">28</div>
+            <div class="stat-title" style="margin-bottom: 0; margin-top: 2px;">Pending Review</div>
+          </div>
+        </div>
+
+        <!-- SEARCH FILTERS -->
+        <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+          <select id="filter-regulator" onchange="filterCorpus()">
+            <option value="ALL">All Regulators</option>
+            <option value="CBN">CBN</option>
+            <option value="SEC">SEC</option>
+            <option value="NDPC">NDPC</option>
+            <option value="PENCOM">PENCOM</option>
+          </select>
+          <select id="filter-year" onchange="filterCorpus()">
+            <option value="ALL">All Years</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+          </select>
+          <select id="filter-licence" onchange="filterCorpus()">
+            <option value="ACTIVE" selected>Active Licence Only</option>
+            <option value="ALL">All Licences in Database</option>
+          </select>
+          <input type="text" id="filter-search" placeholder="Search by reference or keyword…" style="flex: 1; min-width: 180px;" oninput="filterCorpus()">
+        </div>
+
+        <!-- CORPUS LIST -->
+        <div class="card" style="margin-bottom: 0;">
+          <div class="card-header">
+            <span class="card-header-title">Ingested Circulars Corpus</span>
+            <span class="status-badge badge-neutral" id="corpus-results-count">5 items listed</span>
+          </div>
+          <div id="corpus-list-container">
+            <div class="corpus-row" data-regulator="CBN" data-year="2026" data-licence="MFB1" onclick="swView('live', document.getElementById('tab-btn-live'))">
+              <span class="corpus-row-date">May 2026</span>
+              <div class="corpus-row-info">
+                <div class="corpus-row-title">Customer Due Diligence for MFBs — 2026 Update</div>
+                <div class="corpus-row-ref">FPR/DIR/GEN/CIR/03/028</div>
+              </div>
+              <div class="corpus-row-actions">
+                <span style="font-size: 11px; color: var(--pass-text);">2 Covered</span>
+                <span style="font-size: 11px; color: var(--fail-text);">3 New Tasks</span>
+                <span class="status-badge badge-fail">New</span>
+              </div>
+            </div>
+
+            <div class="corpus-row" data-regulator="NDPC" data-year="2026" data-licence="ALL" onclick="swView('live', document.getElementById('tab-btn-live'))">
+              <span class="corpus-row-date">May 2026</span>
+              <div class="corpus-row-info">
+                <div class="corpus-row-title">Data Processing by Financial Institutions — 2026</div>
+                <div class="corpus-row-ref">NDPC/ADM/017/VOL.1/006</div>
+              </div>
+              <div class="corpus-row-actions">
+                <span style="font-size: 11px; color: var(--pass-text);">9 Covered</span>
+                <span style="font-size: 11px; color: var(--fail-text);">2 New Tasks</span>
+                <span class="status-badge badge-fail">New</span>
+              </div>
+            </div>
+
+            <div class="corpus-row" data-regulator="CBN" data-year="2026" data-licence="MFB1" onclick="alert('Circular details shown in compliance console: 4 tasks added, 3 covered.')">
+              <span class="corpus-row-date">Jan 2026</span>
+              <div class="corpus-row-info">
+                <div class="corpus-row-title">Revised Capital Adequacy Framework for MFBs</div>
+                <div class="corpus-row-ref">CBN/DOS/RRD/CIR/2026/001</div>
+              </div>
+              <div class="corpus-row-actions">
+                <span style="font-size: 11px; color: var(--pass-text);">3 Covered</span>
+                <span style="font-size: 11px; color: var(--pass-text);">4 Tasks Added</span>
+                <span class="status-badge badge-pass">Processed ✓</span>
+              </div>
+            </div>
+
+            <div class="corpus-row" data-regulator="CBN" data-year="2025" data-licence="ALL" onclick="alert('Circular details shown in compliance console: 6 tasks added, 5 covered.')">
+              <span class="corpus-row-date">Nov 2025</span>
+              <div class="corpus-row-info">
+                <div class="corpus-row-title">Guidelines on Agent Banking Operations</div>
+                <div class="corpus-row-ref">CBN/DCAD/DIR/CON/LAB/06/068</div>
+              </div>
+              <div class="corpus-row-actions">
+                <span style="font-size: 11px; color: var(--pass-text);">5 Covered</span>
+                <span style="font-size: 11px; color: var(--pass-text);">6 Tasks Added</span>
+                <span class="status-badge badge-pass">Processed ✓</span>
+              </div>
+            </div>
+
+            <div class="corpus-row" data-regulator="CBN" data-year="2025" data-licence="MFB1" onclick="alert('Circular details: 8 tasks added, 4 covered.')">
+              <span class="corpus-row-date">Aug 2025</span>
+              <div class="corpus-row-info">
+                <div class="corpus-row-title">AML/CFT Compliance Requirements — 2025 Revision</div>
+                <div class="corpus-row-ref">CBN/FPR/DIR/CIR/GEN/01/011</div>
+              </div>
+              <div class="corpus-row-actions">
+                <span style="font-size: 11px; color: var(--pass-text);">4 Covered</span>
+                <span style="font-size: 11px; color: var(--pass-text);">8 Tasks Added</span>
+                <span class="status-badge badge-pass">Processed ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: ONBOARDING SETUP -->
+      <div class="view-panel fadein" id="view-onboarding">
+        <div class="box-notif box-good" style="margin-bottom: 16px;">
+          This is the onboarding flow your organisation completed on the RegTech365 ecosystem. Licence type captured here drives everything — which circulars apply, which obligations are pre-loaded, and which thresholds are monitored. You can update your licence type here if it changes.
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-header-title">Step 1 — Organisation and Sector</span>
+            <span class="status-badge badge-pass">Completed ✓</span>
+          </div>
+          <div class="card-body">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div>
+                <div class="sidebar-section-title" style="color: var(--ink-80); padding: 0 0 6px; font-weight: 600;">Industry Sector</div>
+                <select style="width: 100%;">
+                  <option selected>Financial Services</option>
+                  <option>Healthcare</option>
+                  <option>Technology</option>
+                </select>
+              </div>
+              <div>
+                <div class="sidebar-section-title" style="color: var(--ink-80); padding: 0 0 6px; font-weight: 600;">Country of Operation</div>
+                <select style="width: 100%;">
+                  <option selected>Nigeria</option>
+                  <option>Ghana</option>
+                  <option>Kenya</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-header-title">Step 2 — Regulatory Licence Type</span>
+            <span class="status-badge badge-pass">Set ✓</span>
+          </div>
+          <div class="card-body">
+            <div class="box-notif box-ai" style="margin-bottom: 16px;">
+              Selecting your licence tells the AI which of the 847 circulars in the corpus apply to you. The system pre-loads all applicable frameworks, obligations, and tasks — you see your full compliance picture from day one without uploading a single document.
+            </div>
+
+            <!-- LICENCE OPTIONS GRID -->
+            <div class="licence-grid">
+              <div class="licence-card selected" id="lic-card-mfb1" onclick="selectLicenceType('mfb1')">
+                <span class="licence-card-check">✓ Active</span>
+                <h4 class="licence-card-title">CBN MFB — Tier 1 (Unit)</h4>
+                <p class="licence-card-desc">Single branch. Min capital ₦200M. Max loan ₦500K.</p>
+                <div class="licence-card-tags">
+                  <span class="status-badge badge-fail">312 Circulars</span>
+                  <span class="status-badge badge-primary">67 tasks auto-loaded</span>
+                </div>
+              </div>
+
+              <div class="licence-card" id="lic-card-mfb2" onclick="selectLicenceType('mfb2')">
+                <span class="licence-card-check">✓ Active</span>
+                <h4 class="licence-card-title">CBN MFB — Tier 2 (State)</h4>
+                <p class="licence-card-desc">State-level operational scope. Min capital ₦2B.</p>
+                <div class="licence-card-tags">
+                  <span class="status-badge badge-neutral">389 Circulars</span>
+                  <span class="status-badge badge-primary">101 tasks auto-loaded</span>
+                </div>
+              </div>
+
+              <div class="licence-card" id="lic-card-psb" onclick="selectLicenceType('psb')">
+                <span class="licence-card-check">✓ Active</span>
+                <h4 class="licence-card-title">CBN Payment Service Bank</h4>
+                <p class="licence-card-desc">Payment-focused, mobile agency. No credit products.</p>
+                <div class="licence-card-tags">
+                  <span class="status-badge badge-neutral">276 Circulars</span>
+                  <span class="status-badge badge-primary">58 tasks auto-loaded</span>
+                </div>
+              </div>
+
+              <div class="licence-card" id="lic-card-comm" onclick="selectLicenceType('comm')">
+                <span class="licence-card-check">✓ Active</span>
+                <h4 class="licence-card-title">CBN Commercial Bank</h4>
+                <p class="licence-card-desc">Full commercial operations. National &amp; International.</p>
+                <div class="licence-card-tags">
+                  <span class="status-badge badge-neutral">847 Circulars</span>
+                  <span class="status-badge badge-primary">214 tasks auto-loaded</span>
+                </div>
+              </div>
+
+              <div class="licence-card" id="lic-card-sec" onclick="selectLicenceType('sec')">
+                <span class="licence-card-check">✓ Active</span>
+                <h4 class="licence-card-title">SEC Fund Manager</h4>
+                <p class="licence-card-desc">Licensed investment advisory &amp; portfolio managers.</p>
+                <div class="licence-card-tags">
+                  <span class="status-badge badge-neutral">198 Circulars</span>
+                  <span class="status-badge badge-primary">44 tasks auto-loaded</span>
+                </div>
+              </div>
+
+              <div class="licence-card" id="lic-card-emts" onclick="selectLicenceType('emts')">
+                <span class="licence-card-check">✓ Active</span>
+                <h4 class="licence-card-title">EMTS / Telco-led MFS</h4>
+                <p class="licence-card-desc">CBN EMTS Guidelines. Telecom mobile payment operators.</p>
+                <div class="licence-card-tags">
+                  <span class="status-badge badge-neutral">231 Circulars</span>
+                  <span class="status-badge badge-primary">52 tasks auto-loaded</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 (Completing Truncated Block) -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-header-title">Step 3 — What Was Auto-Loaded Based on Your Licence</span>
+            <span class="status-badge badge-pass">Auto-Populated ✓</span>
+          </div>
+          <div class="card-body">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px;">
+              <div style="background-color: var(--surface-layer2); border-radius: var(--rad-md); padding: 12px 14px; border: 1px solid var(--ink-20);">
+                <div style="font-size: 10px; color: var(--ink-60); margin-bottom: 2px;">Frameworks Auto-Loaded</div>
+                <div style="font-size: 18px; font-weight: 600; color: var(--primary);" id="ob-frameworks-count">6</div>
+                <div style="font-size: 10px; color: var(--ink-60); margin-top: 4px;" id="ob-frameworks-list">CBN MFB, AML/CFT, NDPR, BOFIA, Consumer Protection, CDD</div>
+              </div>
+              <div style="background-color: var(--surface-layer2); border-radius: var(--rad-md); padding: 12px 14px; border: 1px solid var(--ink-20);">
+                <div style="font-size: 10px; color: var(--ink-60); margin-bottom: 2px;">Tasks Auto-Created</div>
+                <div style="font-size: 18px; font-weight: 600; color: var(--ink-100);" id="ob-tasks-count">67</div>
+                <div style="font-size: 10px; color: var(--ink-60); margin-top: 4px;" id="ob-tasks-desc">Across 5 departments · from 312 applicable circulars</div>
+              </div>
+              <div style="background-color: var(--surface-layer2); border-radius: var(--rad-md); padding: 12px 14px; border: 1px solid var(--ink-20);">
+                <div style="font-size: 10px; color: var(--ink-60); margin-bottom: 2px;">Risk Configuration</div>
+                <div style="font-size: 18px; font-weight: 600; color: var(--accent);" id="ob-risks-config">Active</div>
+                <div style="font-size: 10px; color: var(--ink-60); margin-top: 4px;" id="ob-risks-desc">ISO 31000 methodology · 5x5 impact matrix · 12 appetite thresholds</div>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end;">
+              <button class="btn btn-primary" onclick="alert('Onboarding updated! Licence profile modified and compliance structures synchronized.')">Synchronize Licence Workspace</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE LOGIC -->
+  <script>
+    // Tab switching
+    function swView(viewId, element) {
+      // Hide all panels
+      const panels = document.querySelectorAll('.view-panel');
+      panels.forEach(p => p.classList.remove('active'));
+
+      // Deactivate all tab buttons
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      tabBtns.forEach(b => b.classList.remove('active'));
+
+      // Show requested panel
+      const targetPanel = document.getElementById('view-' + viewId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
+
+      // Activate clicked tab
+      if (element) {
+        element.classList.add('active');
+      }
+
+      // Sync sidebar highlight
+      const regWatchBtn = document.getElementById('sidebar-regwatch-btn');
+      if (viewId === 'live' || viewId === 'staging' || viewId === 'licence' || viewId === 'corpus' || viewId === 'onboarding') {
+        regWatchBtn.classList.add('active');
+      } else {
+        regWatchBtn.classList.remove('active');
+      }
+    }
+
+    // Collapsible elements (Accordions)
+    function toggleAccordion(itemId) {
+      const el = document.getElementById(itemId);
+      if (!el) return;
+
+      const content = el.querySelector('.accordion-content');
+      
+      // If content is open, close it
+      if (content.classList.contains('open')) {
+        content.classList.remove('open');
+        el.classList.remove('open-item');
+      } else {
+        content.classList.add('open');
+        el.classList.add('open-item');
+      }
+    }
+
+    // Dismiss a circular card in Live Feed
+    function dismissCircular(itemId) {
+      const el = document.getElementById(itemId);
+      if (el) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-10px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => {
+          el.remove();
+          
+          // Decrement live feed badges
+          decrementLiveBadge();
+        }, 250);
+      }
+    }
+
+    function decrementLiveBadge() {
+      const liveBadge = document.getElementById('tab-badge-live');
+      const sideBadge = document.getElementById('sidebar-regwatch-badge');
+      const liveStat = document.getElementById('live-stat-new');
+      
+      let count = parseInt(liveBadge.textContent) || 0;
+      if (count > 0) {
+        count--;
+        liveBadge.textContent = count;
+        liveBadge.style.display = count === 0 ? 'none' : 'inline-block';
+        
+        sideBadge.textContent = count === 0 ? 'Up to date' : count + ' new';
+        if (count === 0) {
+          sideBadge.className = 'sidebar-badge badge-pass';
+        }
+        
+        if (liveStat) {
+          liveStat.textContent = count;
+        }
+      }
+    }
+
+    // Staging approvals & merges
+    let pendingStagedCount = 5;
+    function approveStagedItem(itemKey, tagId, statusText, actionContainerId) {
+      const badge = document.getElementById(tagId);
+      if (badge) {
+        badge.textContent = statusText;
+        badge.className = 'status-badge badge-pass';
+      }
+
+      // Hide actions, show approved message
+      const actions = document.getElementById(actionContainerId);
+      if (actions) {
+        actions.innerHTML = `
+          <span style="font-size: 12px; font-weight: 600; color: var(--pass-text); display: flex; align-items: center; gap: 5px;">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.5 6L5 8.5L9.5 3.5" stroke="var(--pass)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Action completed. Published to Control &amp; Task Registry.
+          </span>
+        `;
+      }
+
+      // Decrement staging badges
+      decrementStagingBadge();
+    }
+
+    function rejectStagedItem(itemId) {
+      const el = document.getElementById(itemId);
+      if (el) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-10px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => {
+          el.remove();
+          decrementStagingBadge();
+        }, 250);
+      }
+    }
+
+    function decrementStagingBadge() {
+      const stagingBadge = document.getElementById('tab-badge-staging');
+      const liveStagedStat = document.getElementById('live-stat-staged');
+      
+      if (pendingStagedCount > 0) {
+        pendingStagedCount--;
+        if (stagingBadge) {
+          stagingBadge.textContent = pendingStagedCount;
+          stagingBadge.style.display = pendingStagedCount === 0 ? 'none' : 'inline-block';
+        }
+        if (liveStagedStat) {
+          liveStagedStat.textContent = pendingStagedCount;
+        }
+        
+        // Update topbar alerts
+        const topbarAlert = document.getElementById('topbar-action-alert');
+        const liveFeedBadgeVal = document.getElementById('tab-badge-live').textContent;
+        if (topbarAlert) {
+          topbarAlert.textContent = `${liveFeedBadgeVal} new circulars — ${pendingStagedCount} tasks staged →`;
+          if (pendingStagedCount === 0 && parseInt(liveFeedBadgeVal) === 0) {
+            topbarAlert.parentElement.className = 'btn btn-ghost btn-disabled';
+            topbarAlert.textContent = 'All items reviewed ✓';
+          }
+        }
+
+        const footer = document.getElementById('staging-footer');
+        if (footer && pendingStagedCount >= 2) {
+          footer.textContent = `Showing ${Math.max(0, pendingStagedCount - 2)} of ${pendingStagedCount} staged items · 2 from NDPC Guidelines also pending`;
+        } else if (footer) {
+          footer.textContent = `Showing ${pendingStagedCount} of ${pendingStagedCount} staged items`;
+        }
+      }
+    }
+
+    // Threshold Exposure Slider simulation
+    function updateLoanExposure(val) {
+      const formattedVal = new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(val);
+      document.getElementById('slider-val').textContent = formattedVal;
+      
+      const loanText = document.getElementById('loan-text');
+      const loanBar = document.getElementById('loan-bar');
+      const alertBox = document.getElementById('threshold-alert-box');
+      const statusBadge = document.getElementById('threshold-status-badge');
+      
+      const maxLimit = 500000;
+      const percentage = Math.round((val / maxLimit) * 100);
+      
+      loanText.textContent = `${formattedVal} / ₦500K limit`;
+      loanBar.style.width = Math.min(percentage, 100) + '%';
+      
+      if (val >= maxLimit) {
+        // Breached!
+        loanText.style.color = 'var(--fail-text)';
+        loanText.innerHTML = `${formattedVal} / ₦500K limit <span style="font-weight:700;">⚠ BREACHED</span>`;
+        loanBar.style.backgroundColor = 'var(--fail)';
+        
+        statusBadge.textContent = 'Limit Breached';
+        statusBadge.className = 'status-badge badge-fail';
+        
+        alertBox.className = 'box-notif box-warn';
+        alertBox.style.borderColor = 'var(--fail-border)';
+        alertBox.style.backgroundColor = 'var(--fail-dim)';
+        alertBox.style.color = 'var(--fail-text)';
+        alertBox.innerHTML = `
+          <strong>⚠ CRITICAL TIER 1 BREACH:</strong> Single loan exposure at ${percentage}% exceeds CBN MFB Tier 1 limits. 
+          <br><strong>AI action:</strong> A Risk Record has been auto-created in the Risk Register (SLA: 24h remediation). Connect NIBSS signal for automatic validation. 34 additional tasks required for Tier 2 compliance have been pre-staged.
+        `;
+      } else if (val >= 400000) {
+        // Warning
+        loanText.style.color = 'var(--warn-text)';
+        loanText.textContent = `${formattedVal} / ₦500K limit ⚠ ${percentage}%`;
+        loanBar.style.backgroundColor = 'var(--warn)';
+        
+        statusBadge.textContent = 'Within Limits';
+        statusBadge.className = 'status-badge badge-pass';
+        
+        alertBox.className = 'box-notif box-warn';
+        alertBox.style.borderColor = 'var(--warn-border)';
+        alertBox.style.backgroundColor = 'var(--warn-dim)';
+        alertBox.style.color = 'var(--warn-text)';
+        alertBox.textContent = `Single loan exposure is at ${percentage}% of your Tier 1 limit. If breached, the system will auto-flag a risk and surface the 34 additional tasks required for Tier 2 compliance.`;
+      } else {
+        // Normal
+        loanText.style.color = 'var(--pass-text)';
+        loanText.textContent = `${formattedVal} / ₦500K limit ✓ ${percentage}%`;
+        loanBar.style.backgroundColor = 'var(--pass)';
+        
+        statusBadge.textContent = 'Within Limits';
+        statusBadge.className = 'status-badge badge-pass';
+        
+        alertBox.className = 'box-notif box-good';
+        alertBox.style.borderColor = 'var(--pass-border)';
+        alertBox.style.backgroundColor = 'var(--pass-dim)';
+        alertBox.style.color = 'var(--pass-text)';
+        alertBox.textContent = `Single loan exposure is healthy at ${percentage}% of the legal maximum. Regulatory risk score is baseline (0.01).`;
+      }
+    }
+
+    // Circular Corpus dynamic filter engine
+    function filterCorpus() {
+      const reg = document.getElementById('filter-regulator').value;
+      const yr = document.getElementById('filter-year').value;
+      const licOnly = document.getElementById('filter-licence').value === 'ACTIVE';
+      const query = document.getElementById('filter-search').value.toLowerCase().trim();
+      
+      const rows = document.querySelectorAll('.corpus-row');
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const rowReg = row.getAttribute('data-regulator');
+        const rowYr = row.getAttribute('data-year');
+        const rowLic = row.getAttribute('data-licence');
+        
+        const title = row.querySelector('.corpus-row-title').textContent.toLowerCase();
+        const ref = row.querySelector('.corpus-row-ref').textContent.toLowerCase();
+        
+        const matchesReg = (reg === 'ALL' || rowReg === reg);
+        const matchesYr = (yr === 'ALL' || rowYr === yr);
+        const matchesLic = (!licOnly || rowLic === 'MFB1' || rowLic === 'ALL');
+        const matchesSearch = (query === '' || title.includes(query) || ref.includes(query));
+
+        if (matchesReg && matchesYr && matchesLic && matchesSearch) {
+          row.style.display = 'flex';
+          visibleCount++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+      
+      document.getElementById('corpus-results-count').textContent = `${visibleCount} item${visibleCount === 1 ? '' : 's'} listed`;
+    }
+
+    // View corpus item helper
+    function viewCorpusItem(refId) {
+      swView('corpus', document.getElementById('tab-btn-corpus'));
+      document.getElementById('filter-search').value = refId;
+      filterCorpus();
+    }
+
+    // Onboarding licence type selector
+    const licenceData = {
+      mfb1: {
+        name: 'Microfinance Bank — Tier 1 (Unit)',
+        frameworksCount: 6,
+        frameworks: 'CBN MFB Guidelines · BOFIA 2020 · AML/CFT · NDPR · CBN CDD Guidelines',
+        tasksCount: 67,
+        circularsCount: '312 of 847 in corpus',
+        risksConfig: 'Active',
+        risksDesc: 'ISO 31000 methodology · 5x5 impact matrix · 12 appetite thresholds'
+      },
+      mfb2: {
+        name: 'Microfinance Bank — Tier 2 (State)',
+        frameworksCount: 10,
+        frameworks: 'CBN MFB Guidelines · BOFIA 2020 · AML/CFT · NDPR · CBN CDD Guidelines · IFRS 9 · FRCN Code · Basel Accord',
+        tasksCount: 101,
+        circularsCount: '389 of 847 in corpus',
+        risksConfig: 'Active',
+        risksDesc: 'ISO 31000 methodology · 5x5 matrix · 18 thresholds · automated reporting'
+      },
+      psb: {
+        name: 'CBN Payment Service Bank',
+        frameworksCount: 5,
+        frameworks: 'PSB Guidelines · CBN Consumer Protection · AML/CFT · NDPR · NIBSS Cyber-Security',
+        tasksCount: 58,
+        circularsCount: '276 of 847 in corpus',
+        risksConfig: 'Custom',
+        risksDesc: 'COSO ERM methodology · 3x3 scale · 8 critical payment metrics'
+      },
+      comm: {
+        name: 'CBN Commercial Bank',
+        frameworksCount: 18,
+        frameworks: 'BOFIA 2020 · CBN Commercial Banking Circulars · AML/CFT/CPF 2025 · Basel II/III · NDPR · IFRS · SEC · CBN Cyber-Security',
+        tasksCount: 214,
+        circularsCount: '847 of 847 in corpus',
+        risksConfig: 'Enterprise',
+        risksDesc: 'Custom COSO/ISO framework · 5x5 scale · 48 risk registers · daily alerts'
+      },
+      sec: {
+        name: 'SEC Fund Manager',
+        frameworksCount: 4,
+        frameworks: 'SEC Rules & Regulations · Investment & Securities Act (ISA) · NDPR · AML/CFT',
+        tasksCount: 44,
+        circularsCount: '198 of 847 in corpus',
+        risksConfig: 'Active',
+        risksDesc: 'ISO 31000 methodology · 4x4 impact scale · 10 capital adequacy metrics'
+      },
+      emts: {
+        name: 'EMTS / Telco-led MFS',
+        frameworksCount: 5,
+        frameworks: 'CBN EMTS Guidelines · NCC Mobile Money Act · AML/CFT · NDPR · Cyber Security Framework',
+        tasksCount: 52,
+        circularsCount: '231 of 847 in corpus',
+        risksConfig: 'Custom',
+        risksDesc: 'ISO 27001 & 31000 framework · 4x4 matrix · 14 telecom-compliance channels'
+      }
+    };
+
+    function selectLicenceType(licKey) {
+      // Deactivate other cards
+      const cards = document.querySelectorAll('.licence-card');
+      cards.forEach(c => c.classList.remove('selected'));
+
+      // Select active card
+      const targetCard = document.getElementById('lic-card-' + licKey);
+      if (targetCard) {
+        targetCard.classList.add('selected');
+      }
+
+      // Retrieve licence properties
+      const data = licenceData[licKey];
+      if (!data) return;
+
+      // Update UI elements in Step 3 Onboarding
+      document.getElementById('ob-frameworks-count').textContent = data.frameworksCount;
+      document.getElementById('ob-frameworks-list').textContent = data.frameworks;
+      document.getElementById('ob-tasks-count').textContent = data.tasksCount;
+      document.getElementById('ob-tasks-desc').textContent = `Across departments · from ${data.circularsCount.split(' ')[0]} applicable circulars`;
+      document.getElementById('ob-risks-config').textContent = data.risksConfig;
+      document.getElementById('ob-risks-desc').textContent = data.risksDesc;
+
+      // Update active licence values in Licence Profile View
+      document.getElementById('licence-profile-active-name').textContent = data.name;
+      document.getElementById('licence-profile-circ-count').textContent = data.circularsCount;
+      document.getElementById('licence-profile-frameworks-list').textContent = data.frameworks;
+
+      // Update header bar
+      document.getElementById('topbar-license-badge-txt').textContent = data.name;
+
+      // Sync total relevant circulars count in Corpus View
+      document.getElementById('corpus-stat-relevant').textContent = data.circularsCount.split(' ')[0];
+      
+      // Update filters matching
+      filterCorpus();
+    }
+  </script>
+</body>
+</html>
